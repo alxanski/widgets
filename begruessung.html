@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Begrüßung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#F9CDCD; --aubergine:#3D1229; --creme:#FFF1E2; --orange:#FF4805; --bordeaux:#6B1D3E; --lavendel:#E4D7EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent}
+  body{display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Sans",system-ui,sans-serif;padding:12px}
+  .card{width:100%;max-width:440px;background:var(--lavendel);border-radius:20px;padding:22px 24px;position:relative;overflow:hidden}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .date{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bordeaux);font-weight:600}
+  .pill{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--aubergine);background:var(--orange);border-radius:99px;padding:3px 10px;white-space:nowrap}
+  h1{margin-top:12px;font-family:"IBM Plex Serif",serif;font-weight:600;font-size:30px;line-height:1.15;color:var(--aubergine)}
+  h1 em{font-style:italic;font-weight:500;color:var(--bordeaux)}
+  .bottom{margin-top:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+  .line{padding-bottom:4px;font-family:"IBM Plex Serif",serif;font-style:italic;font-size:15px;color:var(--bordeaux)}
+  .logo{flex:0 0 auto;width:56px;height:56px;margin:0 -6px -6px 0}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <div class="date" id="date"></div>
+    <div class="pill" id="kw"></div>
+  </div>
+  <h1><span id="hello"></span>,<br><em>Alexandra</em></h1>
+  <div class="bottom">
+  <div class="line" id="line"></div>
+  <svg class="logo" viewBox="0 0 140 140" role="img" aria-label="defaultOff"><circle cx="30" cy="30" r="9" fill="#3D1229"/><circle cx="60" cy="30" r="9" fill="#3D1229"/><circle cx="90" cy="30" r="9" fill="#3D1229"/><circle cx="30" cy="60" r="9" fill="#3D1229"/><circle cx="60" cy="60" r="9" fill="#3D1229"/><circle cx="90" cy="60" r="9" fill="#3D1229"/><circle cx="30" cy="90" r="9" fill="#3D1229"/><circle cx="60" cy="90" r="9" fill="#3D1229"/><path d="M90.00 81.00A9.0 9.0 0 0 1 93.44 81.69L92.68 83.53A7.0 7.0 0 0 0 90.00 83.00ZM96.36 83.64A9.0 9.0 0 0 1 98.31 86.56L96.47 87.32A7.0 7.0 0 0 0 94.95 85.05ZM99.00 90.00A9.0 9.0 0 0 1 98.31 93.44L96.47 92.68A7.0 7.0 0 0 0 97.00 90.00ZM96.36 96.36A9.0 9.0 0 0 1 93.44 98.31L92.68 96.47A7.0 7.0 0 0 0 94.95 94.95ZM90.00 99.00A9.0 9.0 0 0 1 86.56 98.31L87.32 96.47A7.0 7.0 0 0 0 90.00 97.00ZM83.64 96.36A9.0 9.0 0 0 1 81.69 93.44L83.53 92.68A7.0 7.0 0 0 0 85.05 94.95ZM81.00 90.00A9.0 9.0 0 0 1 81.69 86.56L83.53 87.32A7.0 7.0 0 0 0 83.00 90.00ZM83.64 83.64A9.0 9.0 0 0 1 86.56 81.69L87.32 83.53A7.0 7.0 0 0 0 85.05 85.05Z" fill="#3D1229"/><circle cx="116" cy="116" r="12" fill="#FF4805"/></svg>
+  </div>
+</div>
+<script>
+(function(){
+  function render(){
+    var now=new Date(), h=now.getHours();
+    var hello = h<5 ? "Gute Nacht" : h<11 ? "Guten Morgen" : h<14 ? "Hallo" : h<18 ? "Schönen Nachmittag" : h<22 ? "Guten Abend" : "Gute Nacht";
+    var line  = h<5 ? "Zeit zum Abschalten." : h<11 ? "Was ist heute dein einer Schritt?" : h<14 ? "Kurz durchatmen, dann weiter." : h<18 ? "Wie läuft's bisher?" : h<22 ? "Was war heute gut?" : "Morgen ist auch noch ein Tag.";
+    document.getElementById("hello").textContent=hello;
+    document.getElementById("line").textContent=line;
+    document.getElementById("date").textContent=now.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
+    var d=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+    var dn=d.getUTCDay()||7; d.setUTCDate(d.getUTCDate()+4-dn);
+    var y0=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+    var kw=Math.ceil(((d-y0)/86400000+1)/7);
+    document.getElementById("kw").textContent="KW "+kw;
+  }
+  render(); setInterval(render,60000);
+})();
+</script>
+</body>
+</html>

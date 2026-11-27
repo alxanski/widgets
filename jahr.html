@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#F9CDCD; --aubergine:#3D1229; --creme:#FFF1E2; --orange:#FF4805; --bordeaux:#6B1D3E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent}
+  body{display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--aubergine);padding:16px}
+  .wrap{width:100%;max-width:420px;text-align:center}
+  .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bordeaux);font-weight:500}
+  .big{margin-top:10px;display:flex;align-items:baseline;justify-content:center;gap:10px}
+  .num{font-family:"IBM Plex Serif",serif;font-weight:600;font-size:44px;line-height:1;color:var(--aubergine)}
+  .unit{font-family:"IBM Plex Serif",serif;font-style:italic;font-size:21px;color:var(--bordeaux)}
+  .months{margin-top:16px;display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+  .m{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .bar{width:100%;height:8px;border-radius:99px;background:var(--rosa);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--aubergine);border-radius:99px}
+  .m.now .bar i{background:var(--orange)}
+  .m span{font-size:10px;font-weight:500;color:var(--bordeaux);opacity:.75}
+  .m.now span{color:var(--orange);opacity:1;font-weight:600}
+  .note{margin-top:14px;font-family:"IBM Plex Serif",serif;font-style:italic;font-size:15px;color:var(--bordeaux)}
+  .word{margin-top:14px;display:flex;align-items:center;gap:12px;background:var(--creme);border:1px solid var(--rosa);border-radius:12px;padding:10px 14px}
+  .word label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bordeaux);font-weight:600;white-space:nowrap}
+  .word input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-family:"IBM Plex Serif",serif;font-style:italic;font-size:16px;color:var(--aubergine)}
+  .word input::placeholder{color:var(--bordeaux);opacity:.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label" id="label">Countdown</div>
+  <div class="big"><span class="num" id="num">–</span><span class="unit" id="unit"></span></div>
+  <div class="months" id="months"></div>
+  <div class="note" id="note"></div>
+  <div class="word">
+    <label for="w">Mein Wort</label>
+    <input id="w" type="text" placeholder="ruhig, mutig, verwurzelt …" autocomplete="off">
+  </div>
+</div>
+<script>
+(function(){
+  var YEAR=2027, KEY="mein-wort-2027";
+  var initials=["J","F","M","A","M","J","J","A","S","O","N","D"];
+  var now=new Date();
+  var start=new Date(YEAR,0,1), end=new Date(YEAR+1,0,1);
+  var DAY=86400000;
+  var label=document.getElementById("label"), num=document.getElementById("num"),
+      unit=document.getElementById("unit"), note=document.getElementById("note"),
+      box=document.getElementById("months");
+  var html="";
+  for(var i=0;i<12;i++){
+    var fill=0, cur=false;
+    if(now.getFullYear()===YEAR){
+      if(i<now.getMonth()) fill=100;
+      else if(i===now.getMonth()){
+        var dim=new Date(YEAR,i+1,0).getDate();
+        fill=Math.max(6,Math.round(now.getDate()/dim*100)); cur=true;
+      }
+    } else if(now>=end){ fill=100; }
+    html+='<div class="m'+(cur?' now':'')+'"><div class="bar"><i style="width:'+fill+'%"></i></div><span>'+initials[i]+'</span></div>';
+  }
+  box.innerHTML=html;
+  if(now<start){
+    var d=Math.ceil((start-now)/DAY);
+    label.textContent="Countdown";
+    num.textContent=d;
+    unit.textContent=(d===1?"Tag":"Tage")+" bis 2027";
+    note.textContent="Setz dir jetzt deine Ziele. Dein Januar-Ich dankt dir.";
+  } else if(now<end){
+    var day=Math.floor((now-start)/DAY)+1, total=Math.round((end-start)/DAY);
+    label.textContent="2027 bisher";
+    num.textContent=Math.round(day/total*100)+" %";
+    unit.textContent="Tag "+day+" von "+total;
+    note.textContent="Noch "+(total-day)+" Tage. Ein Schritt nach dem anderen.";
+  } else {
+    label.textContent="2027";
+    num.textContent="100 %";
+    unit.textContent="geschafft";
+    note.textContent="Was nimmst du mit ins neue Jahr?";
+  }
+  var input=document.getElementById("w");
+  try{ var v=localStorage.getItem(KEY); if(v) input.value=v; }catch(e){}
+  input.addEventListener("input",function(){ try{ localStorage.setItem(KEY,input.value); }catch(e){} });
+})();
+</script>
+</body>
+</html>
